@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<header class="hero">
+    <div class="container">
+        <h1>Freshly Baked Happiness</h1>
+        <p>Experience the warmth of traditional baking with a modern twist.</p>
+        <a href="{{ url_for('products') }}" class="btn-hero">Explore Menu</a>
+    </div>
+</header>
+
+<section class="featured-products">
+    <div class="container">
+        <h2>Featured Delights</h2>
+        <div class="product-grid">
+            {% for product in featured_products %}
+            <div class="product-card">
+                <div class="product-image">
+                    <!-- Placeholder for actual image -->
+                    <div class="img-placeholder">{{ product.name[0] }}</div>
+                </div>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <span class="price">${{ product.price }}</span>
+                <a href="{{ url_for('order') }}" class="btn-sm">Order</a>
+            </div>
+            {% else %}
+            <p>No products available yet. Check back soon!</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
